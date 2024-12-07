@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { SignOutButton, UserButton } from "@clerk/nextjs";
 
 export default function Home() {
   return (
@@ -6,6 +7,7 @@ export default function Home() {
       <Button size="default" variant="destructive">
         Click me
       </Button>
+      <UserButton />
     </div>
   );
 }

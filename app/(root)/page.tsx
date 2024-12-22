@@ -1,7 +1,6 @@
 "use client";
 
 import { useStoreModal } from "@/hooks/use-store-modal";
-import { UserButton } from "@clerk/nextjs";
 import { useEffect } from "react";
 
 export default function Home() {
@@ -13,10 +12,5 @@ export default function Home() {
       onOpen();
     }
   }, [isOpen, onOpen]);
-  return (
-    <div className="p-4">
-      <UserButton />
-      <p>Root Page</p>
-    </div>
-  );
+  return null;
 }

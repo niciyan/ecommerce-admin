@@ -6,8 +6,8 @@ import { useParams, usePathname } from "next/navigation";
 
 export const MainNav = ({
   className,
-  ...props
-}: React.HTMLAttributes<HTMLElement>) => {
+}: // ...props
+React.HTMLAttributes<HTMLElement>) => {
   const pathname = usePathname();
   const params = useParams();
 

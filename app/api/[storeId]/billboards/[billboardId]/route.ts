@@ -3,7 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import prismadb from "@/lib/prismadb";
 
 export async function GET(
-  req: Request,
+  _: Request,
   { params }: { params: { billboardId: string } }
 ) {
   try {
@@ -79,7 +79,7 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  req: Request,
+  _: Request,
   { params }: { params: { storeId: string; billboardId: string } }
 ) {
   try {

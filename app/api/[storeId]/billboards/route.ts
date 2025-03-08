@@ -55,7 +55,7 @@ export async function POST(
 }
 
 export async function GET(
-  req: Request,
+  _: Request,
   { params }: { params: { storeId: string } }
 ) {
   try {

@@ -1,7 +1,6 @@
 "use client";
 
 import { AlertModal } from "@/components/modals/alert-modal";
-import { ApiAlert } from "@/components/ui/api-alert";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -15,7 +14,6 @@ import { Heading } from "@/components/ui/heading";
 import ImageUpload from "@/components/ui/image-upload";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { useOrigin } from "@/hooks/use-origin";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Billboard } from "@prisma/client";
 import axios from "axios";
@@ -40,7 +38,6 @@ type SettingsFormValues = z.infer<typeof formSchema>;
 export const BillboardForm = ({ initialData }: Props) => {
   const params = useParams();
   const router = useRouter();
-  const origin = useOrigin();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -87,7 +84,7 @@ export const BillboardForm = ({ initialData }: Props) => {
         `/api/${params.storeId}/billboards/${params.billboardId}`
       );
       router.refresh();
-      router.push("/");
+      router.push(`/${params.storeid}/billboards`);
       toast.success("Billboard deleted.");
     } catch (error) {
       toast.error(
@@ -170,7 +167,6 @@ export const BillboardForm = ({ initialData }: Props) => {
           </Button>
         </form>
       </Form>
-      <Separator />
     </>
   );
 };

@@ -80,8 +80,8 @@ export const ColorForm = ({ initialData }: Props) => {
     try {
       setLoading(true);
       await axios.delete(`/api/${params.storeId}/colors/${params.colorId}`);
-      router.refresh();
       router.push(`/${params.storeid}/colors`);
+      router.refresh();
       toast.success("Color deleted.");
     } catch (error) {
       toast.error("Make sure you removed all products using this color first.");

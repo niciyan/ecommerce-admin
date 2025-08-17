@@ -4,6 +4,7 @@ import StoreSwithcer from "@/components/store-switcher";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import prismadb from "@/lib/prismadb";
+import { ModeToggle } from "./theme-toggle";
 
 const Navbar = async () => {
   const { userId } = await auth();
@@ -23,6 +24,7 @@ const Navbar = async () => {
         <StoreSwithcer items={store} />
         <MainNav className="mx-6" />
         <div className="ml-auto flex items-center space-x-4">
+          <ModeToggle />
           <UserButton />
         </div>
       </div>
